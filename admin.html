@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+
+    <!-- Admin Login Overlay -->
+    <div id="adminLoginOverlay" class="admin-login-overlay">
+        <div class="login-box">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--primary);">Secure Admin Access</h2>
+                <p>Please log in to manage MyLifeline system</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" placeholder="admin" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log In <i class="fas fa-lock"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">My<span>Lifeline</span> Admin</div>
+            <ul class="nav-menu">
+                <li class="active" data-target="orders-tab"><i class="fas fa-shopping-cart"></i> Manage Orders</li>
+                <li data-target="riders-tab"><i class="fas fa-motorcycle"></i> Riders</li>
+                <li data-target="shops-tab"><i class="fas fa-store"></i> Partner Shops</li>
+                <li data-target="profile-tab"><i class="fas fa-user-shield"></i> Admin Profile</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="btn btn-outline" style="width: 100%; text-align: center;"><i
+                        class="fas fa-home"></i> Back to Site</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content" style="position: relative;">
+            <div
+                style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background-image: url('logo-bg.png'); background-size: 50%; background-position: center; background-repeat: no-repeat; opacity: 0.04; pointer-events: none;">
+            </div>
+            <header class="admin-header">
+                <h2>Dashboard Overview</h2>
+                <div class="stats">
+                    <div class="stat-badge"><i class="fas fa-box"></i> <span id="totalOrders">0</span> Orders</div>
+                    <div class="stat-badge"><i class="fas fa-users"></i> <span id="totalRiders">0</span> Riders</div>
+                    <div class="stat-badge"><i class="fas fa-store"></i> <span id="totalShops">0</span> Shops</div>
+                </div>
+            </header>
+
+            <!-- Orders Tab -->
+            <section id="orders-tab" class="admin-section active">
+                <h3>Active Orders</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Details</th>
+                                <th>Status / Assignment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Riders Tab -->
+            <section id="riders-tab" class="admin-section">
+                <h3>Registered Riders</h3>
+                <div class="grid" id="ridersGrid">
+                    <!-- Rider cards populated by JS -->
+                </div>
+            </section>
+
+            <!-- Shops Tab -->
+            <section id="shops-tab" class="admin-section">
+                <h3>Registered Partner Shops</h3>
+                <div class="grid" id="shopsGrid">
+                    <!-- Shop cards populated by JS -->
+                </div>
+            </section>
+
+            <!-- Admin Profile Tab -->
+            <section id="profile-tab" class="admin-section">
+                <h3>Admin Profile settings</h3>
+                <div class="glass-form-container" style="max-width: 600px; margin-top: 1rem;">
+                    <form id="adminProfileForm">
+                        <div class="input-group">
+                            <label>Admin Username</label>
+                            <input type="text" id="adminNameInput" placeholder="admin" required>
+                        </div>
+                        <div class="input-group">
+                            <label>New Password (leave blank to keep current)</label>
+                            <input type="password" id="adminPassInput" placeholder="Enter new password">
+                        </div>
+                        <div class="input-group">
+                            <label>WhatsApp Number for Orders</label>
+                            <input type="tel" id="adminWhatsappInput" placeholder="e.g. 923001234567" required>
+                            <p style="font-size: 0.8rem; margin-top: 0.5rem; margin-bottom: 0;">Include country code
+                                without '+' sign.</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Admin Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Assignment Modal (Hidden by default) -->
+    <div id="assignmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Assign Rider to Order <span id="modalOrderId"></span></h2>
+            <div class="input-group">
+                <label>Select Rider:</label>
+                <select id="riderSelectDropdown">
+                    <option value="">-- Choose Rider --</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="confirmAssignmentBtn">Confirm Assignment</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

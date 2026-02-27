@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants & Food - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+            text-align: center;
+        }
+
+        .restaurant-list {
+            padding: 4rem 0;
+            background: var(--bg-color);
+            min-height: 50vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="icon-wrap food" style="margin: 0 auto 1.5rem;"><i class="fas fa-hamburger"></i></div>
+            <h1 class="section-title" style="margin-bottom: 1rem;">Verified <span>Restaurants</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">Explore the best food spots in
+                Hasilpur. Browse their menus and order directly via WhatsApp or our runner service.</p>
+        </div>
+    </section>
+
+    <!-- Restaurant List -->
+    <section class="restaurant-list">
+        <div class="container">
+            <div id="dedicatedRestaurantsList"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- JS fills this -->
+                <p class="text-muted" style="grid-column: 1 / -1; text-align: center;">Loading restaurants...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const shops = JSON.parse(localStorage.getItem('MyLifeline_shops')) || [];
+
+            // Filter strictly for Approved shops in the Food category
+            const foodShops = shops.filter(s => s.status === 'Approved' && s.category === 'Restaurant / Food');
+
+            const listEl = document.getElementById('dedicatedRestaurantsList');
+
+            if (foodShops.length === 0) {
+                listEl.innerHTML = '<p class="text-muted" style="grid-column: 1 / -1; text-align: center; font-size: 1.1rem;"><i class="fas fa-store-slash" style="display:block; font-size:3rem; margin-bottom:1rem; opacity:0.5;"></i> No verified restaurants available yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            foodShops.forEach(s => {
+                let menuHTML = '';
+                if (s.menu && s.menu.length > 0) {
+                    menuHTML = '<div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">';
+                    menuHTML += '<h5 style="margin-bottom: 0.75rem; font-size: 1rem; color: var(--primary);"><i class="fas fa-utensils"></i> Menu Highlights</h5>';
+                    menuHTML += '<ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">';
+                    s.menu.forEach(item => {
+                        menuHTML += `<li style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border);">
+                            <div>
+                                <strong style="display: block;">${item.name}</strong>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">${item.desc || ''}</span>
+                            </div>
+                            <span style="font-weight: 700; color: var(--text-color);">Rs. ${item.price}</span>
+                        </li>`;
+                    });
+                    menuHTML += '</ul></div>';
+                }
+
+                listEl.innerHTML += `
+                    <div style="background: var(--surface); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-store" style="color:var(--primary);"></i> ${s.name}</h3>
+                                <span class="badge" style="background: #e6f6ff; color: var(--primary);">Open</span>
+                            </div>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt"></i> ${s.location}</p>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem;"><i class="far fa-clock"></i> ${s.hours || 'Hours not specified'}</p>
+                            
+                            ${menuHTML}
+                        </div>
+                        
+                        <a href="https://wa.me/${s.phone.replace(/[^0-9]/g, '')}" target="_blank" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">
+                            <i class="fab fa-whatsapp"></i> Order Direct
+                        </a>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+
+</html>

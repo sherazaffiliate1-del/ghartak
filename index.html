@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLifeline - Hasilpur's Premier Delivery Service</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        .hero {
+            position: relative;
+            /* Ensure the pseudo-element positions relative to the hero section */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            /* Stay within the hero section */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('logo-bg.png') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            /* slightly more visible */
+            z-index: 1;
+            /* Place below text which will need z-index: 2 */
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            /* Place content above watermark */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="rider-registration.html">Become a Rider</a>
+                <a href="shop-registration.html">Register Shop</a>
+                <a href="shop.html">Shop Dashboard</a>
+                <a href="admin.html" class="admin-btn"><i class="fas fa-lock"></i> Admin</a>
+            </nav>
+            <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+                <h1>Bridging Distances, <span>Delivering Care.</span></h1>
+                <p><strong>MyLifeline</strong> is your crucial connection to what matters most. From essential medicines
+                    to daily groceries and hot meals, we ensure everything reaches your doorstep in Hasilpur swiftly,
+                    safely, and with care.</p>
+                <div class="hero-actions">
+                    <a href="#services" class="btn btn-primary btn-glow"
+                        style="text-decoration: none; display: inline-block;">
+                        Order Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="partners.html" class="btn btn-outline"
+                        style="text-decoration: none; display: inline-block;">View Partners</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <a href="#services" style="text-decoration: none; color: inherit; display: inline-block;">
+                    <div class="floating-card" style="cursor: pointer; transition: transform 0.2s;">
+                        <i class="fas fa-box-open"></i> Fast & Local Delivery
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Delivery <span>Services</span></h2>
+            <div class="grid">
+                <a href="restaurants.html" style="text-decoration: none; color: inherit; display: block;"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card" style="cursor: pointer; transition: transform 0.2s; height: 100%;">
+                        <div class="icon-wrap food"><i class="fas fa-hamburger"></i></div>
+                        <h3>Food Delivery</h3>
+                        <p>Craving something? Get meals from top Hasilpur restaurants.</p>
+                    </div>
+                </a>
+                <a href="pharmacy.html" style="text-decoration: none; color: inherit; display: block;"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card" style="cursor: pointer; transition: transform 0.2s; height: 100%;">
+                        <div class="icon-wrap medicine"><i class="fas fa-pills"></i></div>
+                        <h3>Medicine</h3>
+                        <p>Urgent medicines delivered directly to your doorstep fast.</p>
+                    </div>
+                </a>
+                <a href="grocery.html" style="text-decoration: none; color: inherit; display: block;" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="service-card" style="cursor: pointer; transition: transform 0.2s; height: 100%;">
+                        <div class="icon-wrap grocery"><i class="fas fa-shopping-basket"></i></div>
+                        <h3>Grocery</h3>
+                        <p>Daily household essentials fetched from local shops easily.</p>
+                    </div>
+                </a>
+                <a href="parcel.html" style="text-decoration: none; color: inherit; display: block;" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <div class="service-card" style="cursor: pointer; transition: transform 0.2s; height: 100%;">
+                        <div class="icon-wrap parcel"><i class="fas fa-box"></i></div>
+                        <h3>Parcel</h3>
+                        <p>Send and receive personal packages across the city securely.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="partners.html" class="btn btn-outline" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fas fa-users"></i> View All Verified Partners & Riders
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner With Us CTAs -->
+    <section class="interactions" id="partner" style="padding: 4rem 0; background: var(--bg-color);">
+        <div class="container" style="max-width: 800px; margin: 0 auto;">
+
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;" data-aos="zoom-in">Partner
+                <span>With Us</span>
+            </h2>
+
+            <div class="form-layout"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; justify-content: center;">
+                <!-- Rider CTA -->
+                <div class="glass-form-container secondary-card" style="text-align: center; padding: 3rem 2rem;"
+                    data-aos="fade-right">
+                    <div class="icon-wrap parcel" style="margin: 0 auto 1.5rem; background: var(--primary);"><i
+                            class="fas fa-motorcycle" style="color: white; font-size: 1.5rem;"></i></div>
+                    <h3 style="margin-bottom: 1rem;">Join as a Rider</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Turn your free time into earnings. Join
+                        our delivery fleet and serve the community of Hasilpur.</p>
+                    <a href="rider-registration.html" class="btn btn-primary btn-block"
+                        style="text-decoration: none;">Register as a Rider <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Shop CTA -->
+                <div class="glass-form-container secondary-card" style="text-align: center; padding: 3rem 2rem;"
+                    data-aos="fade-left" data-aos-delay="200">
+                    <div class="icon-wrap food" style="margin: 0 auto 1.5rem;"><i class="fas fa-store"
+                            style="font-size: 1.5rem;"></i></div>
+                    <h3 style="margin-bottom: 1rem;">Partner your Shop</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Expand your business. List your mart,
+                        pharmacy, or restaurant with us and reach more customers directly.</p>
+                    <a href="shop-registration.html" class="btn btn-secondary btn-block"
+                        style="text-decoration: none;">Register your Shop <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-btn" id="closeOtpModal">&times;</span>
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-shield-alt" style="color: var(--primary);"></i> Phone
+                Verification</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">We have sent a 4-digit OTP to your phone number.
+                Please enter it below to verify.</p>
+            <form id="otpForm">
+                <div class="input-group"
+                    style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <input type="text" id="otpInput1" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput2" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput3" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput4" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Verify OTP</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">For demo purposes, any 4-digit
+                code will work.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true, // whether animation should happen only once - while scrolling down
+            offset: 50, // offset (in px) from the original trigger point
+        });
+    </script>
+</body>
+
+</html>

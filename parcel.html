@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel & Courier Services - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #fdf5ff 0%, #f3d9fa 100%);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="icon-wrap parcel" style="margin: 0 auto 1.5rem; background: #a855f7;"><i class="fas fa-box"
+                    style="color: white;"></i></div>
+            <h1 class="section-title" style="margin-bottom: 1rem;">Send a <span>Parcel</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">Fast, secure, and reliable local
+                courier service across Hasilpur. Book a runner to deliver documents, gifts, or packages safely.</p>
+        </div>
+    </section>
+
+    <!-- Parcel Booking Form -->
+    <section style="padding: 4rem 0; background: var(--bg-color); min-height: 50vh;">
+        <div class="container form-layout" style="justify-content: center;">
+            <div class="glass-form-container main-order"
+                style="max-width: 600px; width: 100%; border-top: 4px solid #a855f7;">
+                <h3 style="text-align: center;"><i class="fas fa-people-carry-box" style="color: #a855f7;"></i> Parcel
+                    Dispatch Details</h3>
+                <p style="text-align: center; margin-bottom: 2rem;">Please provide pickup and drop-off information.</p>
+
+                <form id="parcelOrderForm">
+                    <div class="input-group">
+                        <label>Sender Full Name</label>
+                        <input type="text" id="custName" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Sender Phone Number (WhatsApp)</label>
+                        <input type="tel" id="custPhone" placeholder="03XXXXXXXXX" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Pickup Location</label>
+                        <textarea id="pickupAddress" rows="2" placeholder="Where should the runner collect the parcel?"
+                            required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Drop-off Destination</label>
+                        <textarea id="dropoffAddress" rows="2" placeholder="Where is the parcel going?"
+                            required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Parcel Details & Instructions</label>
+                        <textarea id="orderDetails" rows="3"
+                            placeholder="Description of the item (e.g. Documents, Gift Wrap, Box). Any fragile warnings?"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"
+                        style="background: #a855f7; border-color: #a855f7;">Confirm Parcel Booking</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Bind Form Submission
+            const parcelForm = document.getElementById('parcelOrderForm');
+            if (parcelForm) {
+                parcelForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const name = document.getElementById('custName').value;
+                    const phone = document.getElementById('custPhone').value;
+                    const pickup = document.getElementById('pickupAddress').value;
+                    const dropoff = document.getElementById('dropoffAddress').value;
+                    const details = "[PARCEL] " + document.getElementById('orderDetails').value;
+
+                    // Combine addresses for standard storage format
+                    const fullAddress = `Pickup: ${pickup} | Drop-off: ${dropoff}`;
+
+                    const newOrder = {
+                        id: generateId(),
+                        name, phone, address: fullAddress, details,
+                        status: 'Pending',
+                        assignedRider: null,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    const orders = getStorage('MyLifeline_orders');
+                    orders.push(newOrder);
+                    setStorage('MyLifeline_orders', orders);
+
+                    const adminNumber = getAdminWhatsapp();
+                    const message = `*New Parcel Request: ${newOrder.id}*%0A%0A*Sender:* ${name}%0A*Phone:* ${phone}%0A*Pickup:* ${pickup}%0A*Drop-off:* ${dropoff}%0A%0A*Item Details:*%0A${details}`;
+                    const waUrl = `https://wa.me/${adminNumber}?text=${message}`;
+
+                    alert('Parcel Delivery booked successfully! Redirecting to WhatsApp...');
+                    parcelForm.reset();
+                    window.open(waUrl, '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

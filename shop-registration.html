@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your Shop - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="icon-wrap food" style="margin: 0 auto 1.5rem;"><i class="fas fa-store"></i></div>
+            <h1 class="section-title" style="margin-bottom: 1rem;">Register Your <span>Shop</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">Expand your business directly to the
+                people of Hasilpur. Register your mart, pharmacy, or restaurant today.</p>
+        </div>
+    </section>
+
+    <!-- Shop Registration Form -->
+    <section style="padding: 4rem 0; background: var(--bg-color); min-height: 50vh;">
+        <div class="container form-layout" style="justify-content: center;">
+            <div class="glass-form-container secondary-card mt-3" id="shop-reg" style="max-width: 600px; width: 100%;">
+                <h4 style="text-align: center; margin-bottom: 1.5rem;"><i class="fas fa-store-alt"
+                        style="color: var(--primary);"></i> Partner Registration Form</h4>
+                <form id="shopForm">
+                    <div class="input-group">
+                        <label>Business Name</label>
+                        <input type="text" id="shopName" placeholder="Shop/Business Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Owner's Full Name</label>
+                        <input type="text" id="shopOwner" placeholder="Owner's Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="shopPhone" placeholder="Contact Number (Used for Login)" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Owner's CNIC</label>
+                        <input type="text" id="shopCnic" placeholder="Owner's CNIC Number" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Shop Category</label>
+                        <select id="shopCategory" required
+                            style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem; transition: border-color 0.2s;">
+                            <option value="">Select Shop Category</option>
+                            <option value="Restaurant / Food">Restaurant / Food</option>
+                            <option value="Grocery / Supermart">Grocery / Supermart</option>
+                            <option value="Pharmacy / Medical">Pharmacy / Medical</option>
+                            <option value="Electronics / Mobile">Electronics / Mobile</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Address details</label>
+                        <input type="text" id="shopLocation" placeholder="Detailed Address in Hasilpur" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Operating Hours</label>
+                        <input type="text" id="shopHours" placeholder="Operating Hours (e.g., 9 AM - 10 PM)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Register Shop & Verify Phone</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-btn" id="closeOtpModal">&times;</span>
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-shield-alt" style="color: var(--primary);"></i> Phone
+                Verification</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">We have sent a 4-digit OTP to your phone number.
+                Please enter it below to verify.</p>
+            <form id="otpForm">
+                <div class="input-group"
+                    style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <input type="text" id="otpInput1" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput2" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput3" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput4" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Verify OTP</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">For demo purposes, any 4-digit
+                code will work.</p>
+        </div>
+    </div>
+
+    <!-- app.js handles the shopForm ID logic automatically -->
+    <script src="app.js"></script>
+</body>
+
+</html>

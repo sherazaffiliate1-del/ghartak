@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy & Medicine - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #e6f6ff 0%, #cbeaff 100%);
+            text-align: center;
+        }
+
+        .restaurant-list {
+            padding: 4rem 0;
+            background: var(--bg-color);
+            min-height: 50vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="icon-wrap medicine" style="margin: 0 auto 1.5rem;"><i class="fas fa-pills"></i></div>
+            <h1 class="section-title" style="margin-bottom: 1rem;">Verified <span>Pharmacies</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">Trusted local medical stores in
+                Hasilpur. Request your prescriptions directly from these approved pharmacies.</p>
+        </div>
+    </section>
+
+    <!-- Pharmacy List -->
+    <section class="restaurant-list">
+        <div class="container">
+            <div id="dedicatedPharmaciesList"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <p class="text-muted" style="grid-column: 1 / -1; text-align: center;">Loading pharmacies...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Medicine Booking Form -->
+    <section style="padding: 4rem 0; background: #fff;">
+        <div class="container form-layout" style="justify-content: center;">
+            <div class="glass-form-container main-order" style="max-width: 600px; width: 100%;">
+                <h3 style="text-align: center;"><i class="fas fa-notes-medical" style="color: var(--primary);"></i>
+                    Can't find a specific pharmacy?</h3>
+                <p style="text-align: center; margin-bottom: 2rem;">Fill out this request form and our riders will fetch
+                    your medicine from any available store.</p>
+
+                <form id="pharmacyOrderForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="custName" placeholder="Ali Khan" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number (WhatsApp)</label>
+                        <input type="tel" id="custPhone" placeholder="03XXXXXXXXX" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Delivery Address</label>
+                        <textarea id="custAddress" rows="2" placeholder="Street layout/house details..."
+                            required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Prescription / Medicines Required</label>
+                        <textarea id="orderDetails" rows="3" placeholder="E.g., 1 Box Panadol, 2 strips Brufen..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Request Medicine & Notify Admin</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const shops = getStorage('MyLifeline_shops');
+            const medicalShops = shops.filter(s => s.status === 'Approved' && s.category === 'Pharmacy / Medical');
+            const listEl = document.getElementById('dedicatedPharmaciesList');
+
+            if (medicalShops.length === 0) {
+                listEl.innerHTML = '<p class="text-muted" style="grid-column: 1 / -1; text-align: center; font-size: 1.1rem;"><i class="fas fa-store-slash" style="display:block; font-size:3rem; margin-bottom:1rem; opacity:0.5;"></i> No verified pharmacies available yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            medicalShops.forEach(s => {
+                let menuHTML = '';
+                if (s.menu && s.menu.length > 0) {
+                    menuHTML = '<div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">';
+                    menuHTML += '<h5 style="margin-bottom: 0.75rem; font-size: 1rem; color: var(--primary);"><i class="fas fa-capsules"></i> Common Stock Items</h5>';
+                    menuHTML += '<ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">';
+                    s.menu.forEach(item => {
+                        menuHTML += `<li style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border);">
+                            <div>
+                                <strong style="display: block;">${item.name}</strong>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">${item.desc || ''}</span>
+                            </div>
+                            <span style="font-weight: 700; color: var(--text-color);">Rs. ${item.price}</span>
+                        </li>`;
+                    });
+                    menuHTML += '</ul></div>';
+                }
+
+                listEl.innerHTML += `
+                    <div style="background: var(--surface); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-plus-square" style="color:var(--primary);"></i> ${s.name}</h3>
+                                <span class="badge" style="background: #e6f6ff; color: var(--primary);">Open</span>
+                            </div>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt"></i> ${s.location}</p>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem;"><i class="far fa-clock"></i> ${s.hours || 'Hours not specified'}</p>
+                            
+                            ${menuHTML}
+                        </div>
+                        
+                        <a href="https://wa.me/${s.phone.replace(/[^0-9]/g, '')}" target="_blank" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">
+                            <i class="fab fa-whatsapp"></i> Chat with Pharmacist
+                        </a>
+                    </div>
+                `;
+            });
+
+            // Bind Form Submission
+            const pharmForm = document.getElementById('pharmacyOrderForm');
+            if (pharmForm) {
+                pharmForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const name = document.getElementById('custName').value;
+                    const phone = document.getElementById('custPhone').value;
+                    const address = document.getElementById('custAddress').value;
+                    const details = "[PHARMACY] " + document.getElementById('orderDetails').value;
+
+                    const newOrder = {
+                        id: generateId(),
+                        name, phone, address, details,
+                        status: 'Pending',
+                        assignedRider: null,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    const orders = getStorage('MyLifeline_orders');
+                    orders.push(newOrder);
+                    setStorage('MyLifeline_orders', orders);
+
+                    const adminNumber = getAdminWhatsapp();
+                    const message = `*New Pharmacy Order: ${newOrder.id}*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}%0A%0A*Medicines Required:*%0A${details}`;
+                    const waUrl = `https://wa.me/${adminNumber}?text=${message}`;
+
+                    alert('Pharmacy Request placed successfully! You will now be redirected to WhatsApp to send the details to our admin.');
+                    pharmForm.reset();
+                    window.open(waUrl, '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

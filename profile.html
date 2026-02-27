@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-header {
+            padding: 8rem 0 4rem;
+            position: relative;
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a252f 100%);
+            color: #fff;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: -3rem auto 5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 75, 43, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid var(--primary);
+        }
+
+        .profile-info h2 {
+            margin: 0 0 0.5rem;
+            color: var(--text-main);
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-heading {
+            margin: 3rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .order-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .order-details h4 {
+            margin: 0 0 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .order-details p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .order-status {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .order-status.delivered {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .order-status.processing {
+            background: #fef08a;
+            color: #854d0e;
+        }
+
+        .order-status.cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info p {
+                justify-content: center;
+            }
+
+            .order-card {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="profile-header">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 0.5rem;">My Account</h1>
+            <p style="color: #cbd5e1;">Manage your details and track your orders.</p>
+        </div>
+    </section>
+
+    <main class="container profile-container">
+        <!-- User Details Card -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="profile-info">
+                <h2 id="profName">Loading...</h2>
+                <p><i class="fas fa-phone"></i> <span id="profPhone">...</span></p>
+                <p><i class="fas fa-map-marker-alt"></i> Default Address: <span id="profAddress">Hasilpur, Main
+                        City</span></p>
+                <button class="btn btn-outline btn-small mt-3" style="width: fit-content;" onclick="logoutUser(event)">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Order History Section -->
+        <div>
+            <h3 class="section-heading"><i class="fas fa-history"></i> Recent Orders</h3>
+            <div id="orderHistoryList" class="order-history-list">
+                <!-- JS Inject -->
+                <p class="text-muted" style="font-style: italic;">No orders found. Time to grab a bite!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 5rem;">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('MyLifeline_current_user'));
+
+            if (!user) {
+                // Kick out if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Populate UI
+            document.getElementById('profName').innerText = user.name || 'Valued Customer';
+            document.getElementById('profPhone').innerText = user.phone || 'N/A';
+
+            // Load Orders specific to this user phone number
+            const allOrders = JSON.parse(localStorage.getItem('MyLifeline_orders')) || [];
+            // Assuming we track orders by phone number for the user
+            const myOrders = allOrders.filter(o => o.phone === user.phone).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            const historyList = document.getElementById('orderHistoryList');
+
+            if (myOrders.length > 0) {
+                historyList.innerHTML = '';
+                myOrders.forEach(o => {
+                    const statusClass = o.status.toLowerCase() === 'delivered' ? 'delivered' : 'processing';
+                    // Format Date nicely
+                    const dateStr = new Date(o.timestamp).toLocaleDateString() + ' ' + new Date(o.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    historyList.innerHTML += `
+                        <div class="order-card">
+                            <div class="order-details">
+                                <h4>Order ID: #${o.id.substring(0, 8).toUpperCase()}</h4>
+                                <p style="margin-bottom: 0.25rem;"><i class="far fa-clock"></i> ${dateStr}</p>
+                                <p><strong>Items:</strong> ${o.details || 'General Delivery Request'}</p>
+                                ${o.totalPrice ? `<p style="margin-top:0.25rem; font-weight:600; color:var(--primary);">Total: Rs. ${o.totalPrice}</p>` : ''}
+                            </div>
+                            <div class="order-status ${statusClass}">
+                                <i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 0.25rem;"></i> ${o.status || 'Processing'}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

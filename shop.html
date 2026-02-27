@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Dashboard - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-dashboard {
+            padding: 5rem 0;
+            min-height: 80vh;
+        }
+
+        .menu-item {
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="shopLoginSection" class="shop-dashboard"
+        style="display: flex; align-items: center; justify-content: center;">
+        <div class="glass-form-container" style="width: 100%; max-width: 400px;">
+            <h3 style="text-align: center; margin-bottom: 1rem;">Shop Login</h3>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Enter your registered phone
+                number to access your dashboard.</p>
+            <form id="shopLoginForm">
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="loginPhone" placeholder="e.g. 03XXXXXXXXX" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log In <i
+                        class="fas fa-sign-in-alt"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="shopDashboardSection" class="shop-dashboard" style="display: none;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Welcome, <span id="shopNameDisplay">Shop</span>! <span id="shopStatusBadge" class="badge"></span>
+                </h2>
+                <button id="logoutBtn" class="btn btn-outline btn-small"><i class="fas fa-sign-out-alt"></i>
+                    Logout</button>
+            </div>
+
+            <div class="grid">
+                <!-- Add Menu Item Form -->
+                <div class="glass-form-container" style="align-self: start;">
+                    <h3><i class="fas fa-plus-circle"></i> Add Menu Item / Service</h3>
+                    <form id="addMenuItemForm">
+                        <div class="input-group">
+                            <label>Item Name</label>
+                            <input type="text" id="itemName" placeholder="e.g. Zinger Burger" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Price (Rs)</label>
+                            <input type="number" id="itemPrice" placeholder="e.g. 500" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Description (Optional)</label>
+                            <textarea id="itemDesc" rows="2" placeholder="Brief description of the item..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Item</button>
+                    </form>
+                </div>
+
+                <!-- Current Menu List -->
+                <div>
+                    <h3><i class="fas fa-list"></i> Your Current Menu</h3>
+                    <div id="shopMenuList" style="margin-top: 1.5rem;">
+                        <!-- JS injects menu items here -->
+                        <p class="text-muted">No items added yet. Start adding items to display them to customers!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Shop Dashboard Logic
+        let currentShop = null;
+
+        function getStorage(key) {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        }
+
+        function setStorage(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInPhone = sessionStorage.getItem('MyLifeline_shop_logged_in');
+            if (loggedInPhone) {
+                attemptLogin(loggedInPhone, false);
+            }
+
+            const loginForm = document.getElementById('shopLoginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    attemptLogin(document.getElementById('loginPhone').value, true);
+                });
+            }
+
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    sessionStorage.removeItem('MyLifeline_shop_logged_in');
+                    currentShop = null;
+                    document.getElementById('shopDashboardSection').style.display = 'none';
+                    document.getElementById('shopLoginSection').style.display = 'flex';
+                });
+            }
+
+            const addItemForm = document.getElementById('addMenuItemForm');
+            if (addItemForm) {
+                addItemForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!currentShop) return;
+
+                    const newItem = {
+                        id: 'ITEM-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                        name: document.getElementById('itemName').value,
+                        price: document.getElementById('itemPrice').value,
+                        desc: document.getElementById('itemDesc').value
+                    };
+
+                    const shops = getStorage('MyLifeline_shops');
+                    const index = shops.findIndex(s => s.id === currentShop.id);
+
+                    if (index !== -1) {
+                        if (!shops[index].menu) shops[index].menu = [];
+                        shops[index].menu.push(newItem);
+                        setStorage('MyLifeline_shops', shops);
+                        currentShop = shops[index]; // Update local reference
+                        renderMenu();
+                        addItemForm.reset();
+                    }
+                });
+            }
+        });
+
+        function attemptLogin(phone, showMsg) {
+            const shops = getStorage('MyLifeline_shops');
+            const shop = shops.find(s => s.phone === phone);
+
+            if (shop) {
+                currentShop = shop;
+                sessionStorage.setItem('MyLifeline_shop_logged_in', phone);
+                document.getElementById('shopLoginSection').style.display = 'none';
+                document.getElementById('shopDashboardSection').style.display = 'block';
+
+                document.getElementById('shopNameDisplay').innerText = shop.name;
+
+                const statusBadge = document.getElementById('shopStatusBadge');
+                const status = shop.status || 'Approved';
+                statusBadge.innerText = status;
+                statusBadge.className = `badge ${status.toLowerCase()}`;
+
+                if (status === 'Pending') {
+                    // Prevent editing if pending
+                    document.getElementById('addMenuItemForm').style.opacity = '0.5';
+                    document.getElementById('addMenuItemForm').style.pointerEvents = 'none';
+                    document.getElementById('shopMenuList').innerHTML = '<div class="alert alert-warning">Your shop is pending approval. You can manage your menu once approved by the admin.</div>';
+                } else {
+                    document.getElementById('addMenuItemForm').style.opacity = '1';
+                    document.getElementById('addMenuItemForm').style.pointerEvents = 'auto';
+                    renderMenu();
+                }
+            } else {
+                if (showMsg) alert('No shop found with this phone number.');
+            }
+        }
+
+        function renderMenu() {
+            const menuList = document.getElementById('shopMenuList');
+            if (!currentShop.menu || currentShop.menu.length === 0) {
+                menuList.innerHTML = '<p class="text-muted">No items added yet. Start adding items to display them to customers!</p>';
+                return;
+            }
+
+            menuList.innerHTML = '';
+            currentShop.menu.forEach(item => {
+                menuList.innerHTML += `
+                    <div class="menu-item">
+                        <div>
+                            <h4 style="margin: 0;">${item.name}</h4>
+                            <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--text-muted);">${item.desc}</p>
+                            <p style="margin: 0.25rem 0 0; font-weight: bold; color: var(--primary);">Rs. ${item.price}</p>
+                        </div>
+                        <button class="btn btn-outline btn-small" onclick="deleteItem('${item.id}')" style="color: #ef4444; border-color: #ef4444;"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteItem(itemId) {
+            if (confirm('Delete this item?')) {
+                const shops = getStorage('MyLifeline_shops');
+                const index = shops.findIndex(s => s.id === currentShop.id);
+                if (index !== -1) {
+                    shops[index].menu = shops[index].menu.filter(i => i.id !== itemId);
+                    setStorage('MyLifeline_shops', shops);
+                    currentShop = shops[index];
+                    renderMenu();
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

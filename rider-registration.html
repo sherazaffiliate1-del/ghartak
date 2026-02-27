@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as a Rider - MyLifeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #e6f6ff 0%, #cbeaff 100%);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My<span>Lifeline</span></a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="icon-wrap parcel" style="margin: 0 auto 1.5rem; background: var(--primary);"><i
+                    class="fas fa-motorcycle" style="color: white;"></i></div>
+            <h1 class="section-title" style="margin-bottom: 1rem;">Join as a <span>Rider</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">Become a part of the fastest growing
+                delivery network in Hasilpur. Complete your registration to start earning.</p>
+        </div>
+    </section>
+
+    <!-- Rider Registration Form -->
+    <section style="padding: 4rem 0; background: var(--bg-color); min-height: 50vh;">
+        <div class="container form-layout" style="justify-content: center;">
+            <div class="glass-form-container secondary-card" id="rider-reg" style="max-width: 600px; width: 100%;">
+                <h4 style="text-align: center; margin-bottom: 1.5rem;"><i class="fas fa-address-card"
+                        style="color: var(--primary);"></i> Rider Application Form</h4>
+                <form id="riderForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="riderName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>WhatsApp / Phone Number</label>
+                        <input type="tel" id="riderPhone" placeholder="03XXXXXXXXX" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CNIC Number</label>
+                        <input type="text" id="riderCnic" placeholder="CNIC Number (e.g. 31202-xxxxxxx-x)" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Bike Details</label>
+                        <input type="text" id="riderBike" placeholder="Bike Registration / Details" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Driving License</label>
+                        <input type="text" id="riderLicense" placeholder="Driving License Number" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Residential Address</label>
+                        <input type="text" id="riderAddress" placeholder="Complete Residential Address in Hasilpur"
+                            required>
+                    </div>
+                    <div class="input-group">
+                        <label>Emergency Contact</label>
+                        <input type="tel" id="riderEmergency" placeholder="Emergency Contact Number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Register & Verify Phone Number</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>My<span>Lifeline</span></h2>
+                <p>Hasilpur's fastest Local Delivery Service.</p>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 MyLifeline. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-btn" id="closeOtpModal">&times;</span>
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-shield-alt" style="color: var(--primary);"></i> Phone
+                Verification</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">We have sent a 4-digit OTP to your phone number.
+                Please enter it below to verify.</p>
+            <form id="otpForm">
+                <div class="input-group"
+                    style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <input type="text" id="otpInput1" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput2" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput3" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                    <input type="text" id="otpInput4" maxlength="1"
+                        style="width: 3rem; text-align: center; font-size: 1.5rem; padding: 0.5rem;" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Verify OTP</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">For demo purposes, any 4-digit
+                code will work.</p>
+        </div>
+    </div>
+
+    <!-- The app.js handles the riderForm ID logic automatically -->
+    <script src="app.js"></script>
+</body>
+
+</html>
